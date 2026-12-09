@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAO | مساعد المذاكرة</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:linear-gradient(145deg,#101426,#171d35 60%,#101426);color:#f4f6ff;min-height:100vh;display:grid;place-items:center;padding:20px}.app{width:min(100%,520px)}.brand{text-align:center;margin-bottom:22px}.logo{width:72px;height:72px;margin:auto;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#22c1c3);font-size:27px;font-weight:900;box-shadow:0 12px 35px #0006}.brand h1{margin:12px 0 4px;font-size:32px;letter-spacing:5px}.muted{color:#aeb7d2;font-size:14px}.panel{background:#202843;border:1px solid #34405f;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 18px 45px #0003}.panel h2{font-size:18px;margin:0 0 12px}.btn{display:block;text-decoration:none;text-align:center;border:0;border-radius:13px;padding:14px 16px;font-size:16px;font-weight:700;background:linear-gradient(90deg,#8b5cf6,#536dfe);color:white;width:100%;cursor:pointer}.secondary{background:#2c3858;border:1px solid #465477;margin-top:10px}textarea{width:100%;min-height:130px;resize:vertical;border-radius:13px;border:1px solid #465477;background:#141c31;color:#fff;padding:14px;font:inherit;outline:none}textarea:focus{border-color:#9a83ff}.note{font-size:13px;line-height:1.8;color:#bac4df;margin:12px 0 0}.status{font-size:13px;color:#a5f3d0;min-height:20px;margin-top:8px}.footer{text-align:center;color:#8792b1;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body><main class="app">
+<header class="brand"><div class="logo">BAO</div><h1>BAO</h1><div class="muted">مساعدك في المذاكرة</div></header>
+<section class="panel"><h2>منصة Sprix</h2><a class="btn" href="https://sprixportal.jp" target="_blank" rel="noopener noreferrer">فتح منصة Sprix</a><p class="note">سجّل دخولك بنفسك على الموقع الرسمي. لا تكتب كلمة المرور داخل هذه الصفحة أو تشاركها مع أي شخص.</p></section>
+<section class="panel"><h2>اسأل عن سؤال</h2><textarea id="q" placeholder="اكتب السؤال هنا أو الصقه..."></textarea><button class="btn secondary" id="copy">نسخ السؤال لمشاركته في ChatGPT</button><div class="status" id="status" aria-live="polite"></div><p class="note">دي نسخة أولية: تساعدك تنقل السؤال لشرحه، لكنها لسه مش متصلة بحساب Sprix ولا بتقرأ الاختبارات أو تختار الإجابات تلقائيًا.</p></section>
+<div class="footer">BAO • نسخة تجريبية أولية</div>
+</main><script>
+document.getElementById('copy').addEventListener('click',async()=>{const q=document.getElementById('q').value.trim();const s=document.getElementById('status');if(!q){s.textContent='اكتب السؤال الأول.';return}try{await navigator.clipboard.writeText(q);s.textContent='تم نسخ السؤال. الصقه في محادثة ChatGPT لشرحه.'}catch(e){s.textContent='تعذّر النسخ تلقائيًا؛ حدّد السؤال وانسخه يدويًا.'}});
+</script></body></html>
